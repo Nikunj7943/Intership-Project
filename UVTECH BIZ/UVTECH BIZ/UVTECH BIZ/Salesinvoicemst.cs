@@ -23,6 +23,7 @@ namespace UVTECH_BIZ
         public Salesinvoicemst()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         public void LoadPurchaseInvoiceFromDb()

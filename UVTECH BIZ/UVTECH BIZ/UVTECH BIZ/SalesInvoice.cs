@@ -23,6 +23,7 @@ namespace UVTECH_BIZ
         {
             si = _si;
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         private void FillData()

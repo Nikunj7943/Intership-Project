@@ -21,6 +21,7 @@ namespace UVTECH_BIZ
         public customer(int _cust)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             custid = _cust;
            //formShow = formShow;
         }

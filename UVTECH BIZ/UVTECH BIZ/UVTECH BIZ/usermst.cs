@@ -23,6 +23,8 @@ namespace UVTECH_BIZ
         {
 
             InitializeComponent();
+
+            UiTheme.Apply(this);
         }
 
         private void toolbtnadd_Click(object sender, EventArgs e)

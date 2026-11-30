@@ -23,6 +23,7 @@ namespace UVTECH_BIZ
         {
             //custid = _custid;
             InitializeComponent();
+            UiTheme.Apply(this);
         }
        
         private void Custmaster_Load(object sender, EventArgs e)

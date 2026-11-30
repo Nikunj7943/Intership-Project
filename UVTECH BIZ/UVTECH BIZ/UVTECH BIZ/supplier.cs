@@ -20,6 +20,7 @@ namespace UVTECH_BIZ
         public supplier(int _supp)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             supid = _supp;
         }
 

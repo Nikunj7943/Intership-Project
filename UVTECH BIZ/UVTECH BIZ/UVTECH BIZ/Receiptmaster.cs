@@ -22,6 +22,7 @@ namespace UVTECH_BIZ
         public Receiptmaster()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         private void Receiptmaster_Load(object sender, EventArgs e)

@@ -20,6 +20,8 @@ namespace UVTECH_BIZ
         {
 
             InitializeComponent();
+
+            UiTheme.Apply(this);
             custid = Convert.ToInt32(data["customerid"]);
 
             txtcustomername.Text = data["customername"].ToString();

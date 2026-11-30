@@ -22,6 +22,7 @@ namespace UVTECH_BIZ
         public Paymentmst()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         public void LoadPaymentFromDb()

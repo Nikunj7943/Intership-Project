@@ -80,6 +80,7 @@
       <DependentUpon>DASHBOARD.cs</DependentUpon>
     </Compile>
     <Compile Include="DBHelper.cs" />
+    <Compile Include="UiTheme.cs" />
     <Compile Include="Item.cs">
       <SubType>Form</SubType>
     </Compile>

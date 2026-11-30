@@ -20,6 +20,7 @@ namespace UVTECH_BIZ
         public itemmaster()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         private void toolbtnadd_Click(object sender, EventArgs e)

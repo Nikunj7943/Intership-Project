@@ -23,6 +23,7 @@ namespace UVTECH_BIZ
         public PurchaseInvoice(int _pi)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             pi = _pi;
         }
 

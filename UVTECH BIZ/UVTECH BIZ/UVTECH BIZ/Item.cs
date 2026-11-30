@@ -21,6 +21,7 @@ namespace UVTECH_BIZ
         public Item(int _item)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             item_id = _item;
         }
 

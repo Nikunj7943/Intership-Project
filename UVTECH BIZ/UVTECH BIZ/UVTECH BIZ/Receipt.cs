@@ -24,6 +24,7 @@ namespace UVTECH_BIZ
         public Receipt(int _receiptid)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             receipt_id = _receiptid;
         }
         private void btnsave_Click(object sender, EventArgs e)

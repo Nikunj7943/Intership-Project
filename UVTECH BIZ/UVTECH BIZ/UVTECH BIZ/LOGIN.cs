@@ -18,6 +18,7 @@ namespace UVTECH_BIZ
         public frmlogin()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             timer = new Timer();
             timer.Interval = 1000;
             timer.Tick += Timer_Tick;

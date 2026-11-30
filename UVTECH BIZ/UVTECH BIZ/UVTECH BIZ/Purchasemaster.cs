@@ -21,6 +21,7 @@ namespace UVTECH_BIZ
         public Purchasemaster()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         public void LoadPurchaseInvoiceFromDb()

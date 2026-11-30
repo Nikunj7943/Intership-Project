@@ -24,6 +24,7 @@ namespace UVTECH_BIZ
         public Payment(int _paymentid)
         {
             InitializeComponent();
+            UiTheme.Apply(this);
             payment_id = _paymentid;
         }
 

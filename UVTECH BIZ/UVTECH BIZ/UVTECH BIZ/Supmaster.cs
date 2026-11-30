@@ -21,6 +21,7 @@ namespace UVTECH_BIZ
         public Supmaster()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         private void toolbtnadd_Click(object sender, EventArgs e)

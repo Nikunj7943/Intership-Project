@@ -15,6 +15,7 @@ namespace UVTECH_BIZ
         public DASHBOARD()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
         }
 
         private void cUSTOMERToolStripMenuItem_Click(object sender, EventArgs e)
