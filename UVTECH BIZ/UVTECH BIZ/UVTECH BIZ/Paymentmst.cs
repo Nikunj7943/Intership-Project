@@ -237,9 +237,9 @@ public string GeneratePaymentID()
 
         public void DeleteCustomer(int id)
         {
-            string query = "DELETE FROM Payment WHERE paymentid = " + id;
+            string query = "DELETE FROM Payment WHERE paymentid= @id";
 
-            DbHelper.ExecuteNonQuery(query);
+            DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", id));
         }
 
         private void btnExport_Click_1(object sender, EventArgs e)

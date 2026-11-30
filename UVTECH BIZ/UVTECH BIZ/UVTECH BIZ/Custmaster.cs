@@ -154,9 +154,9 @@ namespace UVTECH_BIZ
 
         public void DeleteCustomer(int id)
         {
-            string query = "DELETE FROM Customer WHERE CustomerId = " + id;
+            string query = "DELETE FROM Customer WHERE CustomerId= @id";
            
-            DbHelper.ExecuteNonQuery(query);
+            DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", id));
         }
 
 

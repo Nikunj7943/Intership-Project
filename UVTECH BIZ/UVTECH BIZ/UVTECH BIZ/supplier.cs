@@ -48,7 +48,7 @@ namespace UVTECH_BIZ
         {
             try
             {
-                supdata = DbHelper.ExecuteSelectQuery("SELECT * FROM Supplier WITH(NOLOCK) where supplierid=" + supid.ToString());
+                supdata = DbHelper.ExecuteSelectQuery("SELECT * FROM Supplier WITH(NOLOCK) where supplierid=@id", new System.Data.SqlClient.SqlParameter("@id", supid));
 
                 if (supdata.Rows.Count > 0)
                 {

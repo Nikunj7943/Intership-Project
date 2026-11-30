@@ -84,7 +84,7 @@ namespace UVTECH_BIZ
         {
             try
             {
-                receiptdata = DbHelper.ExecuteSelectQuery("SELECT * FROM vw_receipt WITH(NOLOCK) where receiptid=" + receipt_id.ToString());
+                receiptdata = DbHelper.ExecuteSelectQuery("SELECT * FROM vw_receipt WITH(NOLOCK) where receiptid=@id", new System.Data.SqlClient.SqlParameter("@id", receipt_id));
 
                 if (receiptdata.Rows.Count > 0)
                 {

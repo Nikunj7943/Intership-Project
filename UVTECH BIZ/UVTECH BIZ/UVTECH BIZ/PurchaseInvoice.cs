@@ -30,8 +30,8 @@ namespace UVTECH_BIZ
         {
             try
             {
-                string query = "SELECT * FROM [dbo].[Purchaseinvoice] where purchaseinvoiceid=" + pi;
-                DataTable dtPurchase = DbHelper.ExecuteSelectQuery(query);
+                string query = "SELECT * FROM [dbo].[Purchaseinvoice] where purchaseinvoiceid=@id";
+                DataTable dtPurchase = DbHelper.ExecuteSelectQuery(query, new System.Data.SqlClient.SqlParameter("@id", pi));
 
                 //if (cmbitem.SelectedItem is DataRowView drv)
                 //{
@@ -60,8 +60,8 @@ namespace UVTECH_BIZ
                 }
 
 
-                query = "SELECT * FROM vw_purchaseinvoicedetail where purchaseinvoiceid=" + pi;
-                dtInvoiceItems = DbHelper.ExecuteSelectQuery(query);
+                query = "SELECT * FROM vw_purchaseinvoicedetail where purchaseinvoiceid=@id";
+                dtInvoiceItems = DbHelper.ExecuteSelectQuery(query, new System.Data.SqlClient.SqlParameter("@id", pi));
 
                 purchasegrd.DataSource = dtInvoiceItems;
                 purchasegrd.Columns["purchaseinvoiceid"].Visible = false;
@@ -114,8 +114,8 @@ namespace UVTECH_BIZ
             try
             {
                 //purinvoice = DbHelper.ExecuteSelectQuery("SELECT *  FROM [dbo].[vw_PurchaseInvoice2] WITH(NOLOCK) where purchaseinvoiceid=" + pi.ToString());
-                purinvoice = DbHelper.ExecuteSelectQuery("SELECT * FROM PurchaseInvoice with(nolock) where purchaseinvoiceid=" + pi.ToString());
-                dtInvoiceItems = DbHelper.ExecuteSelectQuery("Select * from vw_purchaseinvoicedetail with(nolock) where purchaseinvoiceid=" + pi.ToString());
+                purinvoice = DbHelper.ExecuteSelectQuery("SELECT * FROM PurchaseInvoice with(nolock) where purchaseinvoiceid=@id", new System.Data.SqlClient.SqlParameter("@id", pi));
+                dtInvoiceItems = DbHelper.ExecuteSelectQuery("Select * from vw_purchaseinvoicedetail with(nolock) where purchaseinvoiceid=@id", new System.Data.SqlClient.SqlParameter("@id", pi));
 
                 if (dtInvoiceItems.Rows.Count > 0)
                 {
@@ -314,8 +314,8 @@ namespace UVTECH_BIZ
                 DialogResult result = MessageBox.Show("Are You Sure Want to Delete?", "Confirm Delete", MessageBoxButtons.YesNo);
                 if (result == DialogResult.Yes)
                 {
-                    string query = "DELETE FROM PurchaseInvoiceDetail WHERE purchaseinvoicedetailid = " + detailID;
-                    DbHelper.ExecuteNonQuery(query);
+                    string query = "DELETE FROM PurchaseInvoiceDetail WHERE purchaseinvoicedetailid = @id";
+                    DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", detailID));
 
                     dtInvoiceItems.Rows.Remove(selectedRow);
                     MessageBox.Show("Item deleted successfully.");
@@ -376,10 +376,11 @@ namespace UVTECH_BIZ
                             //Program.gblVer.userid = usrid;
                             pi = Convert.ToInt32(dt.Rows[0][0]);
 
-                            using (SqlCommand cmditem = new SqlCommand("Delete From [dbo].[PurchaseInvoiceDetail] where purchaseinvoiceid= " + pi, conn))
+                            using (SqlCommand cmditem = new SqlCommand("Delete From [dbo].[PurchaseInvoiceDetail] where purchaseinvoiceid= @id", conn))
                             {
                                 conn.Open();
                                 cmditem.CommandType = CommandType.Text;
+                                cmditem.Parameters.AddWithValue("@id", pi);
                                 cmditem.ExecuteNonQuery();
                                 conn.Close();
                             }

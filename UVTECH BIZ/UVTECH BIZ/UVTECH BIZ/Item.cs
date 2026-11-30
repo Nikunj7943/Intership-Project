@@ -106,7 +106,7 @@ namespace UVTECH_BIZ
         {
             try
             {
-                itemdata = DbHelper.ExecuteSelectQuery("SELECT * FROM Item WITH(NOLOCK) where itemid=" + item_id.ToString());
+                itemdata = DbHelper.ExecuteSelectQuery("SELECT * FROM Item WITH(NOLOCK) where itemid=@id", new System.Data.SqlClient.SqlParameter("@id", item_id));
 
                 if (itemdata.Rows.Count > 0)
                 {

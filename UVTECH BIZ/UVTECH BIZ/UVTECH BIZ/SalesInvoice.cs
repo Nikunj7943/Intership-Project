@@ -29,8 +29,8 @@ namespace UVTECH_BIZ
         {
             try
             {
-                string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=" + si;
-                DataTable dtPurchase = DbHelper.ExecuteSelectQuery(query);
+                string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=@id";
+                DataTable dtPurchase = DbHelper.ExecuteSelectQuery(query, new System.Data.SqlClient.SqlParameter("@id", si));
 
                 //if (cmbitem.SelectedItem is DataRowView drv)
                 //{
@@ -59,8 +59,8 @@ namespace UVTECH_BIZ
                 }
 
 
-                query = "SELECT * FROM [dbo].[vw_salesinvoicedetail] where salesinvoiceid=" + si;
-                dtInvoiceItems = DbHelper.ExecuteSelectQuery(query);
+                query = "SELECT * FROM [dbo].[vw_salesinvoicedetail] where salesinvoiceid=@id";
+                dtInvoiceItems = DbHelper.ExecuteSelectQuery(query, new System.Data.SqlClient.SqlParameter("@id", si));
 
                 salesinvoicegrd.DataSource = dtInvoiceItems;
                 salesinvoicegrd.Columns["salesinvoiceid"].Visible = false;
@@ -83,12 +83,12 @@ namespace UVTECH_BIZ
         //{
         //    try
         //    {
-        //    //    string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=" + si;
+        //    //    string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=@id";
         //    //    DataTable dtPurchase = DbHelper.ExecuteSelectQuery(query);
         //        //set data for all text box or other controls.
 
 
-        //        string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=" + si;
+        //        string query = "SELECT * FROM [dbo].[SalesInvoice] where salesinvoiceid=@id";
         //        DataTable dtsales = DbHelper.ExecuteSelectQuery(query);
         //        dtsales = DbHelper.ExecuteSelectQuery(query);
         //        salesinvoicegrd.DataSource = dtsales;
@@ -353,10 +353,11 @@ namespace UVTECH_BIZ
                             si = Convert.ToInt32(dt.Rows[0][0]);
 
 
-                            using (SqlCommand cmditem = new SqlCommand("Delete From SalesInvoiceDetail where salesinvoiceid= " + si, conn))
+                            using (SqlCommand cmditem = new SqlCommand("Delete From SalesInvoiceDetail where salesinvoiceid= @id", conn))
                             {
                                 conn.Open();
                                 cmditem.CommandType = CommandType.Text;
+                                cmditem.Parameters.AddWithValue("@id", si);
                                 cmditem.ExecuteNonQuery();
                                 conn.Close();
                             }

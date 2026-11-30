@@ -48,7 +48,14 @@ namespace UVTECH_BIZ
                                         // Add parameters
                                         cmd.Parameters.AddWithValue("@userid", uid);
                                         cmd.Parameters.AddWithValue("@username", txtunm.Text.Trim());
-                                        cmd.Parameters.AddWithValue("@password", txtpwd.Text.Trim());
+                                        // Plain password kabhi DB me nahi jata: SHA-256 hash. Edit me blank = purana password rakho.
+                                        string pwd = txtpwd.Text.Trim();
+                                        if (pwd.Length == 0 && uid == 0)
+                                        {
+                                            MessageBox.Show("Password is required for a new user.");
+                                            return;
+                                        }
+                                        cmd.Parameters.AddWithValue("@password", pwd.Length == 0 ? (object)DBNull.Value : DbHelper.HashPassword(pwd));
                                         //cmd.Parameters.AddWithValue("@lastlogindate", DateTime.Now);
 
                                         // cmd.Parameters.AddWithValue("@city", txtpayment.Text.Trim());
@@ -101,12 +108,12 @@ namespace UVTECH_BIZ
         {
             try
             {
-                userdata = DbHelper.ExecuteSelectQuery("SELECT * FROM [User] WITH(NOLOCK) where userid=" + uid.ToString());
+                userdata = DbHelper.ExecuteSelectQuery("SELECT * FROM [User] WITH(NOLOCK) where userid=@id", new System.Data.SqlClient.SqlParameter("@id", uid));
 
                 if (userdata.Rows.Count > 0)
                 {
                     txtunm.Text = userdata.Rows[0]["username"].ToString();
-                    txtpwd.Text = userdata.Rows[0]["password"].ToString();
+                    txtpwd.Text = ""; // hash kabhi show nahi karte; blank = password unchanged
                   
 
                 }

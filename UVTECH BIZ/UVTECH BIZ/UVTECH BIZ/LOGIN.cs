@@ -74,15 +74,15 @@ namespace UVTECH_BIZ
 
                         // Add parameters
                         cmd.Parameters.AddWithValue("@Username", txtUsername.Text);
-                        cmd.Parameters.AddWithValue("@Password", txtPassword.Text);
+                        cmd.Parameters.AddWithValue("@Password", DbHelper.HashPassword(txtPassword.Text));
 
                         con.Open();
 
                         object result = cmd.ExecuteScalar();
-                        int usrid = Convert.ToInt32(result.ToString());
 
-                        if (result != null)
+                        if (result != null && result != DBNull.Value)
                         {
+                            int usrid = Convert.ToInt32(result);
                             if (usrid > 0)
                             {
                                 Program.gblVer.userid = usrid;

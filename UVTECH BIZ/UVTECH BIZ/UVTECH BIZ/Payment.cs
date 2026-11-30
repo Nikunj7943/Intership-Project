@@ -31,7 +31,7 @@ namespace UVTECH_BIZ
         {
             try
             {
-                paydata = DbHelper.ExecuteSelectQuery("SELECT * FROM vw_payment WITH(NOLOCK) where paymentid=" + payment_id.ToString());
+                paydata = DbHelper.ExecuteSelectQuery("SELECT * FROM vw_payment WITH(NOLOCK) where paymentid=@id", new System.Data.SqlClient.SqlParameter("@id", payment_id));
 
                 if (paydata.Rows.Count > 0)
                 {

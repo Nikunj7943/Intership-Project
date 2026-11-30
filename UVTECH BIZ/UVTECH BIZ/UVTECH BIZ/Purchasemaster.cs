@@ -143,9 +143,9 @@ namespace UVTECH_BIZ
 
         public void DeleteCustomer(int id)
         {
-            string query = "DELETE FROM Purchaseinvoice WHERE purchaseinvoiceid = " + id;
+            string query = "DELETE FROM Purchaseinvoice WHERE purchaseinvoiceid= @id";
 
-            DbHelper.ExecuteNonQuery(query);
+            DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", id));
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)

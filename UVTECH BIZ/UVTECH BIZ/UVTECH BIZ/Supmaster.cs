@@ -242,9 +242,9 @@ namespace UVTECH_BIZ
 
         public void DeleteSupplier(int id)
         {
-            string query = "DELETE FROM Supplier WHERE supplierid ="+id;
+            string query = "DELETE FROM Supplier WHERE supplierid= @id";
 
-            DbHelper.ExecuteNonQuery(query);
+            DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", id));
         }
         private void toolStripButton2_Click(object sender, EventArgs e)
         {

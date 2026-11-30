@@ -47,7 +47,8 @@ namespace UVTECH_BIZ
             }
             // Change column header names
             usrgrd.Columns["username"].HeaderText = "User Name";
-            usrgrd.Columns["password"].HeaderText = "Password";
+            if (usrgrd.Columns.Contains("password"))
+                usrgrd.Columns["password"].Visible = false; // hash grid me nahi dikhana
             usrgrd.Columns["lastlogindate"].HeaderText = "lastlogindate";
            
         }
@@ -98,7 +99,7 @@ namespace UVTECH_BIZ
                 {
                     Filter = "Excel Files|*.xlsx",
                     Title = "Save Excel File",
-                    FileName = "CustomerData.xlsx"
+                    FileName = "UserData.xlsx"
                 };
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
@@ -188,7 +189,7 @@ namespace UVTECH_BIZ
         public void LoadCustomersFromDb()
         {
 
-            userdata = DbHelper.ExecuteSelectQuery("SELECT * FROM User WITH(NOLOCK)");
+            userdata = DbHelper.ExecuteSelectQuery("SELECT * FROM [User] WITH(NOLOCK)");
             usrgrd.DataSource = userdata;
             string[] unwantedCols = { "userid", "createddate", "createdby", "updateddate", "updatedby" };
             foreach (string col in unwantedCols)
@@ -198,7 +199,6 @@ namespace UVTECH_BIZ
             }
             // Change column header names
             usrgrd.Columns["username"].HeaderText = "Username Name";
-            usrgrd.Columns["customeraddress"].HeaderText = "Password";
             usrgrd.Columns["lastlogindate"].HeaderText = "Last Login";
          
         }
@@ -214,7 +214,7 @@ namespace UVTECH_BIZ
                 if (ui.ShowDialog() == DialogResult.OK)
                 {
                     //refresh ()
-                    LoadCustomersFromDb();
+                    LoadUserFromDB();
                 }
 
             }
@@ -231,9 +231,9 @@ namespace UVTECH_BIZ
 
         public void DeleteCustomer(int id)
         {
-            string query = "DELETE FROM [User] WHERE userid = " + id;
+            string query = "DELETE FROM [User] WHERE userid= @id";
 
-            DbHelper.ExecuteNonQuery(query);
+            DbHelper.ExecuteNonQuery(query, new System.Data.SqlClient.SqlParameter("@id", id));
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
