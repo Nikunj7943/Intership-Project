@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using Excel = Microsoft.Office.Interop.Excel;
 using System.Windows.Forms;
 using System.IO;
-using System.Threading;
 
 namespace UVTECH_BIZ
 {
